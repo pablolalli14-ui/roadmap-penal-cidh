@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roadmap Penal — Garantías Constitucionales, CIDH y CSJN</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              800: '#121d33',
+              900: '#0a1628',
+              950: '#060f1d'
+            },
+            gold: {
+              300: '#e8c86a',
+              400: '#d4a846',
+              500: '#c49a30',
+              600: '#a67f20'
+            }
+          },
+          fontFamily: {
+            heading: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3, .font-heading { font-family: 'Playfair Display', Georgia, serif; }
+
+    .badge-cn {
+      @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-900/50 text-emerald-300 border border-emerald-700/50;
+    }
+    .badge-cadh {
+      @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-900/50 text-sky-300 border border-sky-700/50;
+    }
+    .badge-corteidh {
+      @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-900/50 text-amber-300 border border-amber-700/50;
+    }
+    .badge-csjn {
+      @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-900/50 text-rose-300 border border-rose-700/50;
+    }
+    .badge-comision {
+      @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-900/50 text-purple-300 border border-purple-700/50;
+    }
+
+    .case-card {
+      @apply p-4 bg-slate-800/60 border border-slate-700/50 rounded-lg hover:border-slate-600 transition-colors;
+    }
+    .source-link {
+      @apply inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium bg-slate-700/50 text-slate-300 rounded-md hover:bg-gold-500/20 hover:text-gold-300 transition-colors border border-slate-600/30;
+    }
+
+    .cluster-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .cluster-body.open {
+      max-height: 5000px;
+    }
+    .chevron {
+      transition: transform 0.3s ease;
+    }
+    .chevron.rotated {
+      transform: rotate(180deg);
+    }
+
+    .nav-link {
+      @apply block px-4 py-2 text-sm text-slate-400 hover:text-gold-300 hover:bg-slate-800/50 rounded-lg transition-colors border-l-2 border-transparent;
+    }
+    .nav-link.active {
+      @apply text-gold-400 border-l-2 border-gold-500 bg-slate-800/30;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      opacity: 0.03;
+      z-index: 50;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    @media print {
+      nav, .grain-overlay, #mobile-nav-btn, #nav-overlay { display: none !important; }
+      body { background: white !important; color: #111 !important; font-size: 10pt; }
+      main { margin-left: 0 !important; padding: 0 !important; }
+      .cluster-body { max-height: none !important; overflow: visible !important; }
+      .badge-cn, .badge-cadh, .badge-corteidh, .badge-csjn, .badge-comision {
+        border: 1px solid #333 !important; background: transparent !important; color: #333 !important;
+      }
+      .case-card { border: 1px solid #ccc !important; background: #f9f9f9 !important; }
+      section { break-inside: avoid; }
+      a[href]::after { content: " (" attr(href) ")"; font-size: 7pt; color: #666; }
+      h2, h3 { color: #111 !important; }
+      .border-l-4 { border-color: #999 !important; }
+    }
+  </style>
+</head>
+<body class="bg-navy-900 text-slate-200 font-body min-h-screen">
+  <div class="grain-overlay"></div>
+
+  <!-- MOBILE NAV BUTTON -->
+  <button id="mobile-nav-btn" class="lg:hidden fixed top-4 left-4 z-40 p-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-300 hover:text-gold-400 transition-colors" aria-label="Abrir navegación">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+
+  <!-- NAV OVERLAY (mobile) -->
+  <div id="nav-overlay" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+  <!-- SIDEBAR NAV -->
+  <nav id="sidebar" class="fixed top-0 left-0 h-full w-72 bg-navy-950 border-r border-slate-800 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 overflow-y-auto">
+    <div class="p-6 border-b border-slate-800">
+      <h1 class="font-heading text-lg text-gold-400 leading-tight">Roadmap Penal</h1>
+      <p class="text-xs text-slate-500 mt-1">Garantías &middot; CIDH &middot; CSJN</p>
+    </div>
+    <div class="p-4 space-y-1">
+      <a href="#inicio" class="nav-link active" data-nav>Inicio</a>
+      <a href="#marco-normativo" class="nav-link" data-nav>Marco Normativo</a>
+      <div class="pt-2 pb-1 px-4"><span class="text-[10px] uppercase tracking-widest text-slate-600 font-semibold">Garantías</span></div>
+      <a href="#cluster-1" class="nav-link" data-nav><span class="text-gold-500/60 mr-1">01</span> Legalidad</a>
+      <a href="#cluster-2" class="nav-link" data-nav><span class="text-gold-500/60 mr-1">02</span> Inocencia</a>
+      <a href="#cluster-3" class="nav-link" data-nav><span class="text-gold-500/60 mr-1">03</span> Debido Proceso</a>
+      <a href="#cluster-4" class="nav-link" data-nav><span class="text-gold-500/60 mr-1">04</span> Ne Bis In Idem</a>
+      <a href="#cluster-5" class="nav-link" data-nav><span class="text-gold-500/60 mr-1">05</span> Plazo Razonable</a>
+      <a href="#cluster-6" class="nav-link" data-nav><span class="text-gold-500/60 mr-1">06</span> Prisión Preventiva</a>
+      <a href="#cluster-7" class="nav-link" data-nav><span class="text-gold-500/60 mr-1">07</span> Derecho al Recurso</a>
+      <a href="#cluster-8" class="nav-link" data-nav><span class="text-gold-500/60 mr-1">08</span> Tortura</a>
+      <a href="#cluster-9" class="nav-link" data-nav><span class="text-gold-500/60 mr-1">09</span> Proporcionalidad</a>
+      <a href="#cluster-10" class="nav-link" data-nav><span class="text-gold-500/60 mr-1">10</span> Ejecución Penal</a>
+      <a href="#cluster-11" class="nav-link" data-nav><span class="text-gold-500/60 mr-1">11</span> Víctimas</a>
+      <div class="pt-4 px-2">
+        <button onclick="toggleAll(true)" class="text-[10px] uppercase tracking-wider text-slate-500 hover:text-gold-400 transition-colors mr-3">Expandir todo</button>
+        <button onclick="toggleAll(false)" class="text-[10px] uppercase tracking-wider text-slate-500 hover:text-gold-400 transition-colors">Colapsar todo</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="lg:ml-72 relative z-10">
+
+    <!-- HERO -->
+    <header id="inicio" class="scroll-mt-20 px-6 md:px-12 pt-20 lg:pt-12 pb-12 border-b border-slate-800">
+      <div class="max-w-4xl">
+        <p class="text-xs uppercase tracking-widest text-gold-500 font-semibold mb-3">Guía de Referencia Profesional</p>
+        <h1 class="font-heading text-3xl md:text-4xl text-slate-50 leading-tight tracking-tight">Garantías Constitucionales del Derecho Penal</h1>
+        <p class="text-lg text-slate-400 mt-4 leading-relaxed max-w-2xl">Vinculación sistemática entre la Constitución Nacional, la Convención Americana sobre Derechos Humanos, la jurisprudencia de la Corte Interamericana y la Corte Suprema de Justicia de la Nación.</p>
+        <div class="flex flex-wrap gap-2 mt-6">
+          <span class="badge-cn">Constitución Nacional</span>
+          <span class="badge-cadh">CADH / Pacto de San José</span>
+          <span class="badge-corteidh">Corte IDH</span>
+          <span class="badge-csjn">CSJN</span>
+          <span class="badge-comision">Comisión IDH</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MARCO NORMATIVO -->
+    <section id="marco-normativo" class="scroll-mt-20 px-6 md:px-12 py-12 border-b border-slate-800">
+      <div class="max-w-4xl">
+        <h2 class="font-heading text-2xl text-gold-400 mb-8">Marco Normativo Fundamental</h2>
+
+        <div class="grid md:grid-cols-3 gap-4 mb-8">
+          <!-- Art. 18 -->
+          <div class="p-5 bg-slate-800/40 border border-slate-700/50 rounded-xl">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="badge-cn">Art. 18 CN</span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">Ningún habitante puede ser penado sin juicio previo fundado en ley anterior al hecho del proceso. Inviolabilidad de la defensa en juicio. Abolición de tormentos y azotes. Las cárceles serán sanas y limpias, para seguridad y no para castigo.</p>
+          </div>
+          <!-- Art. 19 -->
+          <div class="p-5 bg-slate-800/40 border border-slate-700/50 rounded-xl">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="badge-cn">Art. 19 CN</span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">Las acciones privadas que no ofendan al orden ni a la moral pública ni perjudiquen a un tercero están reservadas a Dios y exentas de la autoridad de los magistrados. Ningún habitante será obligado a hacer lo que no manda la ley ni privado de lo que ella no prohíbe.</p>
+          </div>
+          <!-- Art. 75 inc. 22 -->
+          <div class="p-5 bg-slate-800/40 border border-slate-700/50 rounded-xl">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="badge-cn">Art. 75 inc. 22 CN</span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">Los tratados de DDHH enumerados tienen jerarquía constitucional. Son complementarios de los derechos y garantías reconocidos por la Constitución. Entre ellos: la Convención Americana sobre Derechos Humanos (Pacto de San José de Costa Rica).</p>
+          </div>
+        </div>
+
+        <!-- CADH Intro -->
+        <div class="p-6 bg-sky-950/30 border border-sky-800/30 rounded-xl">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="badge-cadh">CADH</span>
+            <span class="text-xs text-slate-500">Pacto de San José de Costa Rica, 1969</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed mb-3">Argentina ratificó la Convención en 1984 (Ley 23.054) y aceptó la competencia contenciosa de la Corte IDH. Desde la reforma constitucional de 1994, la CADH tiene jerarquía constitucional (art. 75 inc. 22 CN).</p>
+          <p class="text-sm text-slate-300 leading-relaxed mb-3">La CSJN estableció en <strong class="text-slate-100">Giroldi (1995)</strong> que la jurisprudencia de la Corte IDH es guía obligatoria para la interpretación de la CADH en el derecho interno. El <em>control de convencionalidad</em> exige que los jueces nacionales verifiquen la compatibilidad de las normas internas con la Convención.</p>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="text-xs px-2 py-1 rounded bg-slate-700/50 text-slate-400">Art. 5 — Integridad personal</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-700/50 text-slate-400">Art. 7 — Libertad personal</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-700/50 text-slate-400">Art. 8 — Garantías judiciales</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-700/50 text-slate-400">Art. 9 — Legalidad y retroactividad</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-700/50 text-slate-400">Art. 24 — Igualdad ante la ley</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-700/50 text-slate-400">Art. 25 — Protección judicial</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLUSTERS CONTAINER -->
+    <div class="px-6 md:px-12 py-12 space-y-6 max-w-4xl">
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- CLUSTER 1: PRINCIPIO DE LEGALIDAD          -->
+      <!-- ═══════════════════════════════════════════ -->
+      <section id="cluster-1" class="scroll-mt-20">
+        <button class="cluster-header w-full flex items-center justify-between p-5 bg-slate-800/60 border border-slate-700/50 rounded-xl hover:border-gold-500/30 transition-colors text-left" aria-expanded="false" onclick="toggleCluster(this)">
+          <div class="flex items-center gap-4">
+            <span class="text-gold-500/70 font-heading text-2xl font-bold">01</span>
+            <div>
+              <h2 class="font-heading text-xl text-gold-300">Principio de Legalidad</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Arts. 18, 19 CN &middot; Art. 9 CADH</p>
+            </div>
+          </div>
+          <svg class="chevron w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="cluster-body">
+          <div class="p-6 border border-t-0 border-slate-700/50 rounded-b-xl bg-slate-800/30 space-y-6">
+
+            <!-- Fundamento normativo -->
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Constitución Nacional</h3>
+                <div class="flex flex-wrap gap-2 mb-2">
+                  <span class="badge-cn">Art. 18</span>
+                  <span class="badge-cn">Art. 19</span>
+                </div>
+                <p class="text-sm text-slate-400">Ningún habitante puede ser penado sin juicio previo fundado en <strong class="text-slate-200">ley anterior</strong> al hecho del proceso. Ningún habitante será obligado a hacer lo que no manda la ley ni privado de lo que ella no prohíbe.</p>
+              </div>
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Convención Americana</h3>
+                <div class="flex flex-wrap gap-2 mb-2">
+                  <span class="badge-cadh">Art. 9</span>
+                </div>
+                <p class="text-sm text-slate-400">Nadie puede ser condenado por acciones u omisiones que en el momento de cometerse no fueran delictivos según el derecho aplicable. No se puede imponer pena más grave que la aplicable en el momento de la comisión del delito. Ley posterior más benigna: aplicable.</p>
+              </div>
+            </div>
+
+            <!-- Principio operativo -->
+            <div class="border-l-4 border-gold-500 bg-gold-500/5 p-4 rounded-r-lg">
+              <p class="text-gold-300 font-medium italic text-sm">"Nullum crimen, nulla poena sine praevia lege." Toda ley penal debe ser previa, escrita, estricta y cierta. Prohibición de analogía in malam partem. Irretroactividad de la ley penal, salvo ley más benigna.</p>
+            </div>
+
+            <!-- Jurisprudencia -->
+            <div class="space-y-4">
+              <h3 class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Jurisprudencia Clave</h3>
+
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2008</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Kimel vs. Argentina</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Condena penal por calumnias a periodista que investigó la masacre de los Palotinos. La Corte IDH determinó que el tipo penal de calumnias e injurias carecía de precisión suficiente (principio de legalidad estricta) y violaba la libertad de expresión. Argentina debió adecuar su legislación.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2004</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">De La Cruz Flores vs. Perú</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Médica condenada por terrorismo por atender heridos. La Corte estableció que el acto médico no puede ser penalizado y que la tipificación penal debe ser precisa, no admitiendo interpretaciones extensivas que criminalicen conductas lícitas.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2006</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Lori Berenson Mejía vs. Perú</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Condena por legislación antiterrorista con tipos penales vagos. La Corte reafirmó que la ambigüedad del tipo penal viola el art. 9 CADH: los delitos deben estar clasificados y tipificados con precisión para que el ciudadano pueda adecuar su conducta.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">2004</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Arancibia Clavel</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Los crímenes de lesa humanidad son imprescriptibles por normas de ius cogens anteriores a su tipificación legal interna. La CSJN admitió la excepción al principio de irretroactividad cuando se trata de normas imperativas del derecho internacional.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">1989</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Legumbres SA</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">La CSJN reafirmó que el principio de legalidad penal exige la existencia de una ley formal previa que describa la conducta punible, vedando la analogía y las interpretaciones extensivas del tipo penal.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">1986</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Cristalux SA</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">La ley penal más benigna debe aplicarse de oficio, incluso en casos ya en trámite. La CSJN aplicó el principio de retroactividad de la ley penal más favorable (art. 2 CP, art. 9 CADH).</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Aplicación práctica -->
+            <div class="p-4 bg-slate-700/20 border border-slate-700/30 rounded-lg">
+              <h3 class="text-xs uppercase tracking-wider text-gold-400/70 font-semibold mb-2">Aplicación Práctica</h3>
+              <ul class="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+                <li>Verificar que el tipo penal imputado existía al momento del hecho</li>
+                <li>Cuestionar tipos penales abiertos o excesivamente vagos (ej: asociación ilícita, intimidación pública)</li>
+                <li>Plantear inconstitucionalidad de normas que deleguen la configuración del tipo a reglamentos</li>
+                <li>Solicitar aplicación de ley más benigna sobreviniente (art. 2 CP)</li>
+                <li>En delitos económicos: cuestionar la remisión a normas extrapenales (leyes penales en blanco)</li>
+              </ul>
+            </div>
+
+            <!-- Links -->
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-700/30">
+              <a href="https://www.oas.org/dil/esp/tratados_b-32_convencion_americana_sobre_derechos_humanos.htm" target="_blank" rel="noopener" class="source-link">CADH — Texto completo ↗</a>
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_177_esp.pdf" target="_blank" rel="noopener" class="source-link">Kimel vs. Argentina ↗</a>
+              <a href="https://sjconsulta.csjn.gov.ar/sjconsulta/" target="_blank" rel="noopener" class="source-link">CSJN Fallos ↗</a>
+              <a href="https://www.saij.gob.ar/" target="_blank" rel="noopener" class="source-link">SAIJ ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- CLUSTER 2: PRESUNCIÓN DE INOCENCIA         -->
+      <!-- ═══════════════════════════════════════════ -->
+      <section id="cluster-2" class="scroll-mt-20">
+        <button class="cluster-header w-full flex items-center justify-between p-5 bg-slate-800/60 border border-slate-700/50 rounded-xl hover:border-gold-500/30 transition-colors text-left" aria-expanded="false" onclick="toggleCluster(this)">
+          <div class="flex items-center gap-4">
+            <span class="text-gold-500/70 font-heading text-2xl font-bold">02</span>
+            <div>
+              <h2 class="font-heading text-xl text-gold-300">Presunción de Inocencia</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Art. 18 CN &middot; Art. 8.2 CADH</p>
+            </div>
+          </div>
+          <svg class="chevron w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="cluster-body">
+          <div class="p-6 border border-t-0 border-slate-700/50 rounded-b-xl bg-slate-800/30 space-y-6">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Constitución Nacional</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cn">Art. 18</span></div>
+                <p class="text-sm text-slate-400">Si bien no la menciona expresamente, la presunción de inocencia se deriva del juicio previo: nadie puede ser penado sin sentencia firme basada en ley anterior. Complementada por el art. 8.2 CADH con jerarquía constitucional.</p>
+              </div>
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Convención Americana</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cadh">Art. 8.2</span></div>
+                <p class="text-sm text-slate-400">Toda persona inculpada de delito tiene derecho a que se presuma su inocencia mientras no se establezca legalmente su culpabilidad. La carga de la prueba recae sobre la acusación.</p>
+              </div>
+            </div>
+            <div class="border-l-4 border-gold-500 bg-gold-500/5 p-4 rounded-r-lg">
+              <p class="text-gold-300 font-medium italic text-sm">El estado de inocencia acompaña al imputado durante todo el proceso. La carga probatoria es exclusiva de la acusación. La duda se resuelve a favor del imputado (in dubio pro reo). Toda restricción de derechos durante el proceso es excepcional y debe justificarse.</p>
+            </div>
+            <div class="space-y-4">
+              <h3 class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Jurisprudencia Clave</h3>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">1997</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Suárez Rosero vs. Ecuador</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Detenido 36 días incomunicado y más de 4 años en prisión preventiva por delito con pena máxima de 2 años. La Corte determinó que la detención prolongada sin condena constituye una pena anticipada que viola la presunción de inocencia.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">1997</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Loayza Tamayo vs. Perú</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Detenida y juzgada por jueces "sin rostro" por terrorismo. La Corte estableció que el uso de tribunales secretos impide al acusado conocer la identidad de sus juzgadores y contradecir pruebas, vaciando de contenido la presunción de inocencia.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2004</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Ricardo Canese vs. Paraguay</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Candidato presidencial condenado penalmente por difamación y con restricción de salida del país durante 8 años. La Corte consideró que la imposición de medidas restrictivas prolongadas sin condena firme viola la presunción de inocencia.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">1996</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Bramajo</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">La CSJN estableció que la prisión preventiva no puede tener carácter de pena anticipada. Su duración debe ser razonable y la libertad es la regla durante el proceso. Incorporó estándares de la Comisión IDH (Informe 12/96).</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 bg-slate-700/20 border border-slate-700/30 rounded-lg">
+              <h3 class="text-xs uppercase tracking-wider text-gold-400/70 font-semibold mb-2">Aplicación Práctica</h3>
+              <ul class="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+                <li>Cuestionar toda medida cautelar que funcione como pena anticipada</li>
+                <li>Exigir que la acusación pruebe cada elemento del tipo penal</li>
+                <li>Objetar difusión mediática del imputado como "culpable" antes de la condena</li>
+                <li>Invocar in dubio pro reo ante insuficiencia probatoria</li>
+                <li>Recurrir resoluciones que inviertan la carga de la prueba (ej: enriquecimiento ilícito)</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-700/30">
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_35_esp.pdf" target="_blank" rel="noopener" class="source-link">Suárez Rosero ↗</a>
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_33_esp.pdf" target="_blank" rel="noopener" class="source-link">Loayza Tamayo ↗</a>
+              <a href="https://sjconsulta.csjn.gov.ar/sjconsulta/" target="_blank" rel="noopener" class="source-link">CSJN Fallos ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- CLUSTER 3: DEBIDO PROCESO / DEFENSA        -->
+      <!-- ═══════════════════════════════════════════ -->
+      <section id="cluster-3" class="scroll-mt-20">
+        <button class="cluster-header w-full flex items-center justify-between p-5 bg-slate-800/60 border border-slate-700/50 rounded-xl hover:border-gold-500/30 transition-colors text-left" aria-expanded="false" onclick="toggleCluster(this)">
+          <div class="flex items-center gap-4">
+            <span class="text-gold-500/70 font-heading text-2xl font-bold">03</span>
+            <div>
+              <h2 class="font-heading text-xl text-gold-300">Debido Proceso y Derecho de Defensa</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Art. 18 CN &middot; Art. 8 CADH</p>
+            </div>
+          </div>
+          <svg class="chevron w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="cluster-body">
+          <div class="p-6 border border-t-0 border-slate-700/50 rounded-b-xl bg-slate-800/30 space-y-6">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Constitución Nacional</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cn">Art. 18</span></div>
+                <p class="text-sm text-slate-400">Es inviolable la defensa en juicio de la persona y de los derechos. Nadie puede ser obligado a declarar contra sí mismo. El juicio debe ser ante juez natural, designado por ley antes del hecho.</p>
+              </div>
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Convención Americana</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cadh">Art. 8.1</span><span class="badge-cadh">Art. 8.2</span></div>
+                <p class="text-sm text-slate-400">Derecho a ser oído con las debidas garantías, por juez competente, independiente e imparcial. Comunicación previa y detallada de la acusación. Tiempo y medios adecuados para la defensa. Derecho a asistencia letrada. Derecho a no declarar contra sí mismo.</p>
+              </div>
+            </div>
+            <div class="border-l-4 border-gold-500 bg-gold-500/5 p-4 rounded-r-lg">
+              <p class="text-gold-300 font-medium italic text-sm">El debido proceso es la garantía madre del sistema penal. Incluye: juez natural e imparcial, defensa técnica efectiva desde el primer acto procesal, conocimiento de la imputación, contradicción de la prueba, nemo tenetur (no autoincriminación), igualdad de armas.</p>
+            </div>
+            <div class="space-y-4">
+              <h3 class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Jurisprudencia Clave</h3>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2004</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Tibi vs. Ecuador</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Detenido sin orden judicial, 28 meses en prisión preventiva, 6 meses sin acceso a abogado. La Corte IDH estableció que el acceso a defensa técnica debe ser inmediato desde la detención, no meramente formal, y que la comparecencia personal ante juez es requisito ineludible.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2004</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Herrera Ulloa vs. Costa Rica</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Periodista condenado por difamación. La Corte analizó las garantías del art. 8 CADH en relación con el derecho de defensa efectiva y el derecho a recurrir el fallo. Sentó estándares sobre motivación suficiente de sentencias condenatorias.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2020</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Fernández Prieto y Tumbeiro vs. Argentina</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Detenciones policiales sin orden judicial basadas en "actitud sospechosa". La Corte IDH condenó a Argentina por violación del debido proceso: la detención arbitraria vicia la prueba obtenida y toda la cadena procesal posterior (fruto del árbol envenenado).</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">1995</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Giroldi</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Declaró la inconstitucionalidad de la limitación del recurso de casación en el CPPN (art. 459 inc. 2). Estableció que la jurisprudencia de la Corte IDH es guía para la interpretación de la CADH, fortaleciendo el debido proceso como derecho operativo.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">2009</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Halabi</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Si bien referido a la acción de amparo colectivo, la CSJN reconoció la dimensión colectiva de las garantías procesales. Declaró inconstitucional la ley de intervención de comunicaciones por vulnerar el debido proceso y la privacidad.</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 bg-slate-700/20 border border-slate-700/30 rounded-lg">
+              <h3 class="text-xs uppercase tracking-wider text-gold-400/70 font-semibold mb-2">Aplicación Práctica</h3>
+              <ul class="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+                <li>Exigir asistencia letrada desde la primera declaración policial</li>
+                <li>Plantear nulidad de declaraciones obtenidas sin presencia de defensor</li>
+                <li>Cuestionar imparcialidad del juez que instruyó y juzga (sistema inquisitivo)</li>
+                <li>Solicitar exclusión de prueba obtenida ilegítimamente (regla de exclusión)</li>
+                <li>Invocar el derecho a ser oído personalmente por el tribunal antes de cualquier decisión restrictiva</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-700/30">
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_114_esp.pdf" target="_blank" rel="noopener" class="source-link">Tibi vs. Ecuador ↗</a>
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_107_esp.pdf" target="_blank" rel="noopener" class="source-link">Herrera Ulloa ↗</a>
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_411_esp.pdf" target="_blank" rel="noopener" class="source-link">Fernández Prieto ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- CLUSTER 4: NE BIS IN IDEM                  -->
+      <!-- ═══════════════════════════════════════════ -->
+      <section id="cluster-4" class="scroll-mt-20">
+        <button class="cluster-header w-full flex items-center justify-between p-5 bg-slate-800/60 border border-slate-700/50 rounded-xl hover:border-gold-500/30 transition-colors text-left" aria-expanded="false" onclick="toggleCluster(this)">
+          <div class="flex items-center gap-4">
+            <span class="text-gold-500/70 font-heading text-2xl font-bold">04</span>
+            <div>
+              <h2 class="font-heading text-xl text-gold-300">Ne Bis In Idem</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Art. 18 CN &middot; Art. 8.4 CADH</p>
+            </div>
+          </div>
+          <svg class="chevron w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="cluster-body">
+          <div class="p-6 border border-t-0 border-slate-700/50 rounded-b-xl bg-slate-800/30 space-y-6">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Constitución Nacional</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cn">Art. 18</span></div>
+                <p class="text-sm text-slate-400">La garantía de ne bis in idem no está expresamente enunciada pero se deriva del debido proceso (art. 18) y del principio de cosa juzgada. Tiene reconocimiento expreso en códigos procesales provinciales y federal.</p>
+              </div>
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Convención Americana</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cadh">Art. 8.4</span></div>
+                <p class="text-sm text-slate-400">El inculpado absuelto por una sentencia firme no podrá ser sometido a nuevo juicio por los mismos hechos. La CADH protege tanto la vertiente procesal (no ser juzgado dos veces) como la material (no ser sancionado dos veces).</p>
+              </div>
+            </div>
+            <div class="border-l-4 border-gold-500 bg-gold-500/5 p-4 rounded-r-lg">
+              <p class="text-gold-300 font-medium italic text-sm">Nadie puede ser perseguido penalmente más de una vez por el mismo hecho. Requiere triple identidad: misma persona (eadem persona), mismo hecho (eadem res), misma causa de persecución (eadem causa petendi). Protege contra el doble juzgamiento y la doble sanción.</p>
+            </div>
+            <div class="space-y-4">
+              <h3 class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Jurisprudencia Clave</h3>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2004</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Lori Berenson Mejía vs. Perú</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Juzgada primero por tribunal militar y luego por tribunal civil por los mismos hechos. La Corte IDH analizó si la anulación del primer proceso y nuevo juzgamiento constituía violación del ne bis in idem. Distinguió entre proceso anulado (no genera cosa juzgada) y doble persecución.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2014</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Mohamed vs. Argentina</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Absuelto en primera instancia y condenado en segunda. La Corte IDH determinó que la condena del absuelto en alzada, sin posibilidad de recurso amplio, viola el art. 8.2.h CADH. Caso emblemático para Argentina sobre los límites del recurso fiscal contra la absolución.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">2004</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Espósito</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">La CSJN, en cumplimiento de la sentencia de la Corte IDH en "Bulacio vs. Argentina", admitió la reapertura de un proceso penal prescripto. Tensión entre ne bis in idem y la obligación internacional de investigar violaciones graves de DDHH.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">2007</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Mazzeo</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Declaró inconstitucional el indulto a condenados por crímenes de lesa humanidad. La CSJN consideró que la cosa juzgada y el ne bis in idem ceden ante la obligación internacional de juzgar graves violaciones de DDHH (estándar Barrios Altos).</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 bg-slate-700/20 border border-slate-700/30 rounded-lg">
+              <h3 class="text-xs uppercase tracking-wider text-gold-400/70 font-semibold mb-2">Aplicación Práctica</h3>
+              <ul class="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+                <li>Plantear excepción de cosa juzgada ante nueva persecución por el mismo hecho</li>
+                <li>Cuestionar la doble sanción penal-administrativa por idéntica conducta</li>
+                <li>Distinguir: la nulidad del proceso anterior no genera cosa juzgada (no protege ne bis in idem)</li>
+                <li>Tener presente la excepción para crímenes de lesa humanidad (Espósito, Mazzeo)</li>
+                <li>Controlar que el recurso fiscal contra la absolución no constituya doble juzgamiento encubierto</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-700/30">
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_255_esp.pdf" target="_blank" rel="noopener" class="source-link">Mohamed vs. Argentina ↗</a>
+              <a href="https://sjconsulta.csjn.gov.ar/sjconsulta/" target="_blank" rel="noopener" class="source-link">CSJN Fallos ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- CLUSTER 5: PLAZO RAZONABLE                 -->
+      <!-- ═══════════════════════════════════════════ -->
+      <section id="cluster-5" class="scroll-mt-20">
+        <button class="cluster-header w-full flex items-center justify-between p-5 bg-slate-800/60 border border-slate-700/50 rounded-xl hover:border-gold-500/30 transition-colors text-left" aria-expanded="false" onclick="toggleCluster(this)">
+          <div class="flex items-center gap-4">
+            <span class="text-gold-500/70 font-heading text-2xl font-bold">05</span>
+            <div>
+              <h2 class="font-heading text-xl text-gold-300">Plazo Razonable</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Art. 18 CN &middot; Arts. 7.5, 8.1 CADH</p>
+            </div>
+          </div>
+          <svg class="chevron w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="cluster-body">
+          <div class="p-6 border border-t-0 border-slate-700/50 rounded-b-xl bg-slate-800/30 space-y-6">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Constitución Nacional</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cn">Art. 18</span></div>
+                <p class="text-sm text-slate-400">Derivado implícitamente del derecho al juicio previo y al debido proceso. El derecho a ser juzgado en un plazo razonable se integra a través de la CADH con jerarquía constitucional.</p>
+              </div>
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Convención Americana</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cadh">Art. 7.5</span><span class="badge-cadh">Art. 8.1</span></div>
+                <p class="text-sm text-slate-400">Art. 7.5: Derecho a ser juzgado dentro de un plazo razonable o a ser puesto en libertad. Art. 8.1: Derecho a ser oído con las debidas garantías y dentro de un plazo razonable por juez competente.</p>
+              </div>
+            </div>
+            <div class="border-l-4 border-gold-500 bg-gold-500/5 p-4 rounded-r-lg">
+              <p class="text-gold-300 font-medium italic text-sm">La razonabilidad del plazo se evalúa con cuatro criterios (doctrina Genie Lacayo): a) complejidad del asunto; b) actividad procesal del interesado; c) conducta de las autoridades judiciales; d) afectación generada en la situación jurídica de la persona. No existe un plazo fijo: es un análisis caso a caso.</p>
+            </div>
+            <div class="space-y-4">
+              <h3 class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Jurisprudencia Clave</h3>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2008</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Bayarri vs. Argentina</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Proceso penal de más de 13 años con el imputado privado de libertad. Primera condena a Argentina por la Corte IDH. Estableció que la duración excesiva del proceso constituye por sí misma una violación autónoma del art. 8.1 CADH, independiente de otros vicios procesales.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">1997</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Genie Lacayo vs. Nicaragua</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Caso fundacional de la doctrina del plazo razonable en el sistema interamericano. La Corte IDH adoptó los criterios del TEDH (caso Motta) para evaluar la razonabilidad: complejidad, actividad del interesado, conducta de autoridades.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2010</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Cabrera García y Montiel Flores vs. México</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">La Corte desarrolló el cuarto criterio del plazo razonable: la afectación en la situación jurídica de la persona involucrada. A mayor restricción de derechos durante el proceso, mayor exigencia de celeridad.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">2005</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Casal</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Si bien centrado en el derecho al recurso, la CSJN vinculó plazo razonable con acceso efectivo a la justicia. Estableció que la casación debe revisar cuestiones de hecho y prueba, evitando dilaciones derivadas de recursos ineficaces.</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 bg-slate-700/20 border border-slate-700/30 rounded-lg">
+              <h3 class="text-xs uppercase tracking-wider text-gold-400/70 font-semibold mb-2">Aplicación Práctica</h3>
+              <ul class="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+                <li>Documentar cada período de inactividad del tribunal para fundar la violación</li>
+                <li>Solicitar sobreseimiento por violación del plazo razonable cuando la demora es atribuible al Estado</li>
+                <li>Usar los 4 criterios de Genie Lacayo como test en cada caso concreto</li>
+                <li>Mayor urgencia si el imputado está detenido (art. 7.5 CADH)</li>
+                <li>Recordar: la complejidad del caso no justifica demoras arbitrarias del tribunal</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-700/30">
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_187_esp.pdf" target="_blank" rel="noopener" class="source-link">Bayarri vs. Argentina ↗</a>
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_30_esp.pdf" target="_blank" rel="noopener" class="source-link">Genie Lacayo ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- CLUSTER 6: PRISIÓN PREVENTIVA              -->
+      <!-- ═══════════════════════════════════════════ -->
+      <section id="cluster-6" class="scroll-mt-20">
+        <button class="cluster-header w-full flex items-center justify-between p-5 bg-slate-800/60 border border-slate-700/50 rounded-xl hover:border-gold-500/30 transition-colors text-left" aria-expanded="false" onclick="toggleCluster(this)">
+          <div class="flex items-center gap-4">
+            <span class="text-gold-500/70 font-heading text-2xl font-bold">06</span>
+            <div>
+              <h2 class="font-heading text-xl text-gold-300">Prisión Preventiva</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Art. 18 CN &middot; Arts. 5, 7, 8 CADH</p>
+            </div>
+          </div>
+          <svg class="chevron w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="cluster-body">
+          <div class="p-6 border border-t-0 border-slate-700/50 rounded-b-xl bg-slate-800/30 space-y-6">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Constitución Nacional</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cn">Art. 18</span></div>
+                <p class="text-sm text-slate-400">El estado de inocencia y el juicio previo implican que la libertad es la regla durante el proceso. La privación de libertad cautelar requiere fundamento legal y proporcionalidad.</p>
+              </div>
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Convención Americana</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cadh">Art. 7.1-7.5</span><span class="badge-cadh">Art. 5</span><span class="badge-cadh">Art. 8.2</span></div>
+                <p class="text-sm text-slate-400">Art. 7: Nadie puede ser privado de su libertad física sino por causas y condiciones fijadas por ley. Derecho a ser llevado sin demora ante juez y a ser juzgado en plazo razonable o puesto en libertad. Art. 5: Trato humano durante la detención.</p>
+              </div>
+            </div>
+            <div class="border-l-4 border-gold-500 bg-gold-500/5 p-4 rounded-r-lg">
+              <p class="text-gold-300 font-medium italic text-sm">La prisión preventiva es la medida cautelar más grave del proceso penal. Debe ser excepcional, proporcionada, fundada en peligros procesales concretos (fuga o entorpecimiento), limitada temporalmente, y revisable periódicamente. No puede utilizarse como pena anticipada ni como instrumento de política criminal.</p>
+            </div>
+            <div class="space-y-4">
+              <h3 class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Jurisprudencia Clave</h3>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">1997</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Suárez Rosero vs. Ecuador</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Prisión preventiva de más de 4 años por delito con pena máxima de 2 años. La Corte estableció el estándar fundamental: la detención preventiva no puede exceder un plazo razonable ni la pena prevista para el delito. La detención deviene arbitraria cuando pierde su carácter instrumental.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2008</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Bayarri vs. Argentina</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Más de 13 años detenido durante el proceso. La Corte condenó a Argentina por violación de los arts. 7.5 y 8.1 CADH. Estableció que la prisión preventiva prolongada se convierte en pena anticipada incompatible con la presunción de inocencia.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2020</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Jenkins vs. Argentina</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">La Corte reiteró que la gravedad del delito imputado no es por sí sola justificación suficiente para la prisión preventiva. Los peligros procesales deben acreditarse con elementos concretos, no con presunciones basadas en la calificación legal.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">2005</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Verbitsky (habeas corpus colectivo)</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Habeas corpus colectivo por condiciones de detención en la provincia de Buenos Aires. La CSJN declaró que el uso excesivo de la prisión preventiva es la causa principal de la crisis penitenciaria. Ordenó estándares mínimos de detención y revisión periódica.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">1996</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Bramajo</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Incorporó la doctrina de la Comisión IDH (Informe 12/96) sobre plazos de prisión preventiva. Estableció que la razonabilidad de la detención debe evaluarse caso a caso y que la prisión preventiva no puede tener carácter de pena anticipada.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-comision">Comisión IDH</span>
+                    <span class="text-xs text-slate-500">2017</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Informe sobre prisión preventiva en las Américas</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">La CIDH documentó el uso excesivo de la prisión preventiva en la región, señalando que en muchos países más del 40% de los detenidos son presos sin condena. Recomendó medidas alternativas y revisión judicial periódica obligatoria.</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 bg-slate-700/20 border border-slate-700/30 rounded-lg">
+              <h3 class="text-xs uppercase tracking-wider text-gold-400/70 font-semibold mb-2">Aplicación Práctica</h3>
+              <ul class="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+                <li>Exigir fundamentación concreta de peligros procesales (no basta la gravedad del delito)</li>
+                <li>Solicitar periódicamente revisión de la necesidad de la detención</li>
+                <li>Proponer medidas alternativas menos lesivas (caución, tobillera, prohibición de salida)</li>
+                <li>Computar el plazo de detención conforme arts. 207 y 207 bis CPPF (Ley 27.063)</li>
+                <li>Invocar Ley 24.390 (2x1 derogado pero vigente para hechos anteriores): plazo máximo de prisión preventiva</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-700/30">
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_187_esp.pdf" target="_blank" rel="noopener" class="source-link">Bayarri vs. Argentina ↗</a>
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_35_esp.pdf" target="_blank" rel="noopener" class="source-link">Suárez Rosero ↗</a>
+              <a href="https://www.cidh.oas.org/pdf%20files/Informe-PP-2013-es.pdf" target="_blank" rel="noopener" class="source-link">CIDH — Prisión Preventiva ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- CLUSTER 7: DERECHO AL RECURSO              -->
+      <!-- ═══════════════════════════════════════════ -->
+      <section id="cluster-7" class="scroll-mt-20">
+        <button class="cluster-header w-full flex items-center justify-between p-5 bg-slate-800/60 border border-slate-700/50 rounded-xl hover:border-gold-500/30 transition-colors text-left" aria-expanded="false" onclick="toggleCluster(this)">
+          <div class="flex items-center gap-4">
+            <span class="text-gold-500/70 font-heading text-2xl font-bold">07</span>
+            <div>
+              <h2 class="font-heading text-xl text-gold-300">Derecho al Recurso</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Art. 18 CN &middot; Arts. 8.2.h, 25 CADH</p>
+            </div>
+          </div>
+          <svg class="chevron w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="cluster-body">
+          <div class="p-6 border border-t-0 border-slate-700/50 rounded-b-xl bg-slate-800/30 space-y-6">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Constitución Nacional</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cn">Art. 18</span></div>
+                <p class="text-sm text-slate-400">Derivado de la inviolabilidad de la defensa en juicio. Complementado por el art. 8.2.h CADH que garantiza expresamente el derecho a recurrir el fallo ante juez o tribunal superior.</p>
+              </div>
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Convención Americana</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cadh">Art. 8.2.h</span><span class="badge-cadh">Art. 25</span></div>
+                <p class="text-sm text-slate-400">Art. 8.2.h: Derecho de recurrir del fallo ante juez o tribunal superior. Art. 25: Derecho a un recurso sencillo, rápido y efectivo ante los jueces o tribunales competentes. El recurso debe permitir una revisión integral del fallo.</p>
+              </div>
+            </div>
+            <div class="border-l-4 border-gold-500 bg-gold-500/5 p-4 rounded-r-lg">
+              <p class="text-gold-300 font-medium italic text-sm">El derecho al recurso exige una revisión integral de la sentencia condenatoria: tanto las cuestiones de derecho como las de hecho y prueba. No se satisface con un recurso que solo controle la aplicación del derecho (casación clásica restringida). El recurso debe ser accesible, eficaz y no meramente formal.</p>
+            </div>
+            <div class="space-y-4">
+              <h3 class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Jurisprudencia Clave</h3>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2004</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Herrera Ulloa vs. Costa Rica</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Caso fundacional del derecho al recurso. La Corte estableció que el recurso de casación limitado a cuestiones de derecho no satisface el art. 8.2.h CADH. El recurso debe permitir un examen integral que incluya la valoración de la prueba y los hechos.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2014</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Mohamed vs. Argentina</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Absuelto en primera instancia y condenado en segunda sin posibilidad de recurso amplio. La Corte condenó a Argentina: quien es condenado por primera vez en segunda instancia tiene derecho a recurrir esa condena ante un tribunal superior con revisión integral.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2017</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Amrhein y otros vs. Costa Rica</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">La Corte profundizó los estándares del recurso: debe ser ordinario (no extraordinario), eficaz (no meramente formal), accesible (sin requisitos excesivos de admisibilidad) y debe resolver en plazo razonable.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">2005</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Casal</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Fallo bisagra. La CSJN, invocando Herrera Ulloa, estableció la doctrina de la "máxima capacidad de revisión" en casación. El tribunal de casación debe revisar todo lo que sea susceptible de ser revisado, incluyendo cuestiones de hecho y prueba salvo las que dependan exclusivamente de la inmediación.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">1995</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Giroldi</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Declaró inconstitucional el art. 459 inc. 2 CPPN que impedía el recurso de casación cuando la pena impuesta no excedía de 3 años de prisión. Garantizó la doble instancia para todo condenado, sin importar el monto de la pena.</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 bg-slate-700/20 border border-slate-700/30 rounded-lg">
+              <h3 class="text-xs uppercase tracking-wider text-gold-400/70 font-semibold mb-2">Aplicación Práctica</h3>
+              <ul class="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+                <li>Fundar recursos de casación incluyendo cuestiones de hecho y prueba (doctrina Casal)</li>
+                <li>Cuestionar rechazos formales del recurso que impidan revisión sustancial</li>
+                <li>Si el cliente fue absuelto en 1a instancia y condenado en 2a: exigir recurso amplio (Mohamed)</li>
+                <li>Plantear inconstitucionalidad de limitaciones al recurso por monto de pena</li>
+                <li>Recurrir ante la CIDH si se agotan los recursos internos sin revisión integral</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-700/30">
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_107_esp.pdf" target="_blank" rel="noopener" class="source-link">Herrera Ulloa ↗</a>
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_255_esp.pdf" target="_blank" rel="noopener" class="source-link">Mohamed vs. Argentina ↗</a>
+              <a href="https://sjconsulta.csjn.gov.ar/sjconsulta/" target="_blank" rel="noopener" class="source-link">CSJN — Casal ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- CLUSTER 8: PROHIBICIÓN DE TORTURA          -->
+      <!-- ═══════════════════════════════════════════ -->
+      <section id="cluster-8" class="scroll-mt-20">
+        <button class="cluster-header w-full flex items-center justify-between p-5 bg-slate-800/60 border border-slate-700/50 rounded-xl hover:border-gold-500/30 transition-colors text-left" aria-expanded="false" onclick="toggleCluster(this)">
+          <div class="flex items-center gap-4">
+            <span class="text-gold-500/70 font-heading text-2xl font-bold">08</span>
+            <div>
+              <h2 class="font-heading text-xl text-gold-300">Prohibición de Tortura y Tratos Crueles</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Art. 18 CN &middot; Art. 5 CADH</p>
+            </div>
+          </div>
+          <svg class="chevron w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="cluster-body">
+          <div class="p-6 border border-t-0 border-slate-700/50 rounded-b-xl bg-slate-800/30 space-y-6">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Constitución Nacional</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cn">Art. 18</span></div>
+                <p class="text-sm text-slate-400">"Quedan abolidos para siempre... toda especie de tormento y los azotes." Norma de 1853, una de las más antiguas del constitucionalismo argentino. Complementada por la Convención Interamericana para Prevenir y Sancionar la Tortura (1985).</p>
+              </div>
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Convención Americana</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cadh">Art. 5.1</span><span class="badge-cadh">Art. 5.2</span></div>
+                <p class="text-sm text-slate-400">Art. 5.1: Derecho a la integridad física, psíquica y moral. Art. 5.2: Nadie debe ser sometido a torturas ni a penas o tratos crueles, inhumanos o degradantes. Toda persona privada de libertad será tratada con respeto a la dignidad inherente al ser humano. Derecho inderogable.</p>
+              </div>
+            </div>
+            <div class="border-l-4 border-gold-500 bg-gold-500/5 p-4 rounded-r-lg">
+              <p class="text-gold-300 font-medium italic text-sm">Prohibición absoluta e inderogable. No admite excepciones: ni estado de emergencia, ni guerra, ni peligro público, ni orden de superior. Incluye tortura física, psicológica, sexual, amenazas, y tratos degradantes. El Estado tiene obligación de prevenir, investigar, sancionar y reparar. Las pruebas obtenidas mediante tortura son nulas de nulidad absoluta.</p>
+            </div>
+            <div class="space-y-4">
+              <h3 class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Jurisprudencia Clave</h3>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">1988</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Velásquez Rodríguez vs. Honduras</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Caso fundacional del sistema interamericano. Desaparición forzada implica tortura. El Estado tiene el deber de investigar, procesar y sancionar con debida diligencia. Estableció las obligaciones de prevenir, investigar, sancionar y reparar violaciones a la integridad personal.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">1997</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Loayza Tamayo vs. Perú</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Detenida incomunicada 10 días, amenazada con ahogamiento y violación. La Corte determinó que la incomunicación prolongada constituye per se una forma de trato cruel. Las amenazas de tortura son tortura psicológica. Violación de arts. 5.1 y 5.2 CADH.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2006</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Ximenes Lopes vs. Brasil</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Persona con discapacidad mental torturada y muerta en clínica psiquiátrica privada. Primera condena por tortura en ámbito privado de salud. El Estado responde cuando conoce o debió conocer la situación de riesgo, incluso en establecimientos privados.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2012</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Mendoza y otros vs. Argentina</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Menores condenados a prisión perpetua. La Corte IDH condenó a Argentina por tratos crueles: la imposición de penas privativas de libertad perpetuas a menores de edad viola los arts. 5.1, 5.2 y 5.6 CADH. Tortura y condiciones inhumanas de detención de menores.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">2005</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Simón</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Declaró la inconstitucionalidad de las leyes de Obediencia Debida y Punto Final. Los crímenes que incluyen tortura durante la dictadura son de lesa humanidad, imprescriptibles e inamnistiables. El deber de investigar la tortura no tiene límite temporal.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">2005</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Verbitsky</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Las condiciones de hacinamiento en comisarías y cárceles bonaerenses constituyen tratos crueles, inhumanos y degradantes. Ordenó estándares mínimos y mecanismos de control periódico de las condiciones de detención.</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 bg-slate-700/20 border border-slate-700/30 rounded-lg">
+              <h3 class="text-xs uppercase tracking-wider text-gold-400/70 font-semibold mb-2">Aplicación Práctica</h3>
+              <ul class="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+                <li>Denunciar inmediatamente ante el juez de ejecución o garantías cualquier maltrato</li>
+                <li>Solicitar exclusión probatoria de toda declaración o evidencia obtenida bajo coacción</li>
+                <li>Documentar lesiones con pericia médica independiente (Protocolo de Estambul)</li>
+                <li>Presentar habeas corpus correctivo ante condiciones inhumanas de detención</li>
+                <li>Las condiciones de hacinamiento, falta de atención médica o aislamiento prolongado son tratos crueles denunciables</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-700/30">
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_04_esp.pdf" target="_blank" rel="noopener" class="source-link">Velásquez Rodríguez ↗</a>
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_260_esp.pdf" target="_blank" rel="noopener" class="source-link">Mendoza vs. Argentina ↗</a>
+              <a href="https://www.ohchr.org/es/publications/policy-and-methodological-publications/istanbul-protocol-manual-effective-0" target="_blank" rel="noopener" class="source-link">Protocolo de Estambul ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- CLUSTER 9: PROPORCIONALIDAD DE LAS PENAS   -->
+      <!-- ═══════════════════════════════════════════ -->
+      <section id="cluster-9" class="scroll-mt-20">
+        <button class="cluster-header w-full flex items-center justify-between p-5 bg-slate-800/60 border border-slate-700/50 rounded-xl hover:border-gold-500/30 transition-colors text-left" aria-expanded="false" onclick="toggleCluster(this)">
+          <div class="flex items-center gap-4">
+            <span class="text-gold-500/70 font-heading text-2xl font-bold">09</span>
+            <div>
+              <h2 class="font-heading text-xl text-gold-300">Proporcionalidad de las Penas</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Art. 18 CN &middot; Arts. 5, 8 CADH</p>
+            </div>
+          </div>
+          <svg class="chevron w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="cluster-body">
+          <div class="p-6 border border-t-0 border-slate-700/50 rounded-b-xl bg-slate-800/30 space-y-6">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Constitución Nacional</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cn">Art. 18</span><span class="badge-cn">Art. 28</span></div>
+                <p class="text-sm text-slate-400">Derivado del principio de razonabilidad (art. 28: los derechos no pueden ser alterados por las leyes que reglamenten su ejercicio) y del art. 18 (prohibición de tormentos, cárceles para seguridad no para castigo). La pena no puede exceder la medida de la culpabilidad.</p>
+              </div>
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Convención Americana</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cadh">Art. 5.2</span><span class="badge-cadh">Art. 5.6</span></div>
+                <p class="text-sm text-slate-400">Art. 5.2: Prohibición de penas crueles, inhumanas o degradantes. Art. 5.6: Las penas privativas de libertad tendrán como finalidad esencial la reforma y la readaptación social de los condenados. La pena desproporcionada deviene cruel.</p>
+              </div>
+            </div>
+            <div class="border-l-4 border-gold-500 bg-gold-500/5 p-4 rounded-r-lg">
+              <p class="text-gold-300 font-medium italic text-sm">La pena debe guardar relación racional con la gravedad del hecho, el grado de culpabilidad del autor y los fines de resocialización. Una pena groseramente desproporcionada equivale a trato cruel. El principio limita tanto al legislador (escalas penales) como al juez (individualización de la pena).</p>
+            </div>
+            <div class="space-y-4">
+              <h3 class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Jurisprudencia Clave</h3>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2012</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Mendoza y otros vs. Argentina</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">La prisión perpetua impuesta a menores de edad es desproporcionada y viola el art. 5.6 CADH. La pena debe considerar las posibilidades de rehabilitación. Para menores, debe priorizarse la reintegración social y la revisión periódica de la sanción.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">1997</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Suárez Rosero vs. Ecuador</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">La Corte consideró que la detención preventiva que excede la pena máxima prevista para el delito es desproporcionada. Estableció un criterio objetivo de proporcionalidad temporal entre medida cautelar y pena esperable.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2008</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Kimel vs. Argentina</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">La sanción penal por ejercicio de la libertad de expresión resultó desproporcionada. La Corte aplicó un test de proporcionalidad stricto sensu: el sacrificio del derecho restringido no puede ser mayor que el beneficio obtenido con la restricción.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">2009</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Gramajo</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Declaró inconstitucional la reclusión por tiempo indeterminado (art. 52 CP) por violar el principio de proporcionalidad. La pena no puede fundarse en la peligrosidad del autor sino en la culpabilidad por el hecho. Rechazo del derecho penal de autor.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">2012</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">R., M. A.</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">La CSJN, en cumplimiento de Mendoza (Corte IDH), declaró la inconstitucionalidad de la prisión perpetua aplicada a personas que cometieron delitos siendo menores de 18 años. Ordenó la fijación de una pena determinada con perspectiva de reinserción.</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 bg-slate-700/20 border border-slate-700/30 rounded-lg">
+              <h3 class="text-xs uppercase tracking-wider text-gold-400/70 font-semibold mb-2">Aplicación Práctica</h3>
+              <ul class="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+                <li>Plantear inconstitucionalidad de escalas penales groseramente desproporcionadas</li>
+                <li>Cuestionar la reclusión indeterminada o perpetua en casos de menores o delitos no gravísimos</li>
+                <li>Fundar atenuantes en circunstancias personales, contextuales y de vulnerabilidad</li>
+                <li>Aplicar test de proporcionalidad: idoneidad, necesidad y proporcionalidad en sentido estricto</li>
+                <li>Invocar la finalidad resocializadora (art. 5.6 CADH) para solicitar alternativas a la prisión</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-700/30">
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_260_esp.pdf" target="_blank" rel="noopener" class="source-link">Mendoza vs. Argentina ↗</a>
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_177_esp.pdf" target="_blank" rel="noopener" class="source-link">Kimel vs. Argentina ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- CLUSTER 10: EJECUCIÓN PENAL                -->
+      <!-- ═══════════════════════════════════════════ -->
+      <section id="cluster-10" class="scroll-mt-20">
+        <button class="cluster-header w-full flex items-center justify-between p-5 bg-slate-800/60 border border-slate-700/50 rounded-xl hover:border-gold-500/30 transition-colors text-left" aria-expanded="false" onclick="toggleCluster(this)">
+          <div class="flex items-center gap-4">
+            <span class="text-gold-500/70 font-heading text-2xl font-bold">10</span>
+            <div>
+              <h2 class="font-heading text-xl text-gold-300">Garantías en la Ejecución Penal</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Art. 18 CN &middot; Art. 5 CADH</p>
+            </div>
+          </div>
+          <svg class="chevron w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="cluster-body">
+          <div class="p-6 border border-t-0 border-slate-700/50 rounded-b-xl bg-slate-800/30 space-y-6">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Constitución Nacional</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cn">Art. 18</span></div>
+                <p class="text-sm text-slate-400">"Las cárceles de la Nación serán sanas y limpias, para seguridad y no para castigo de los reos detenidos en ellas." Complementada por la Ley 24.660 de Ejecución de la Pena Privativa de la Libertad y las Reglas Mandela (ONU).</p>
+              </div>
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Convención Americana</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cadh">Art. 5.1-5.6</span></div>
+                <p class="text-sm text-slate-400">Art. 5.4: Separación de procesados y condenados. Art. 5.5: Separación de menores y adultos. Art. 5.6: Finalidad esencial de la pena: reforma y readaptación social. Art. 5.3: La pena no trasciende de la persona del delincuente (intranscendencia).</p>
+              </div>
+            </div>
+            <div class="border-l-4 border-gold-500 bg-gold-500/5 p-4 rounded-r-lg">
+              <p class="text-gold-300 font-medium italic text-sm">La persona condenada conserva todos los derechos no afectados por la sentencia. La ejecución penal debe orientarse a la reinserción social. El Estado tiene posición de garante respecto de los detenidos: debe asegurar condiciones dignas, atención médica, alimentación, educación, trabajo y contacto familiar.</p>
+            </div>
+            <div class="space-y-4">
+              <h3 class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Jurisprudencia Clave</h3>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2006</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Montero Aranguren y otros (Retén de Catia) vs. Venezuela</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Masacre en centro de detención con hacinamiento extremo. La Corte estableció estándares mínimos de condiciones de detención: espacio vital, ventilación, luz, acceso a agua y sanitarios, separación de categorías, y acceso a atención médica.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2005</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Raxcacó Reyes vs. Guatemala</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">La Corte estableció que las condiciones en el corredor de la muerte (aislamiento prolongado, hacinamiento, falta de luz natural) constituyen tratos crueles autónomos de la pena de muerte. Las condiciones de detención pueden por sí mismas violar el art. 5 CADH.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2018</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">OC-29/22 (Opinión Consultiva)</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Abordó la violencia de género contra mujeres privadas de libertad. El Estado debe garantizar condiciones diferenciadas que atiendan a las necesidades específicas de mujeres (salud reproductiva, contacto con hijos, protección contra violencia sexual).</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">2005</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Verbitsky</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Habeas corpus colectivo. Estableció que las condiciones de detención en comisarías y unidades penitenciarias bonaerenses violaban la CN y la CADH. Ordenó: no alojar menores con adultos, no detener en comisarías, fijar estándares y mecanismo de seguimiento judicial.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">2008</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Romero Cacharane</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">El condenado mantiene todos los derechos constitucionales no afectados por la sentencia. Las sanciones disciplinarias dentro de la cárcel deben respetar el debido proceso (derecho a ser oído, defensa, recurso). El juez de ejecución debe controlar la legalidad de las sanciones penitenciarias.</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 bg-slate-700/20 border border-slate-700/30 rounded-lg">
+              <h3 class="text-xs uppercase tracking-wider text-gold-400/70 font-semibold mb-2">Aplicación Práctica</h3>
+              <ul class="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+                <li>Habeas corpus correctivo ante condiciones de detención inhumanas (hacinamiento, falta de atención médica)</li>
+                <li>Impugnar sanciones disciplinarias adoptadas sin debido proceso</li>
+                <li>Solicitar acceso a programas educativos, laborales y de reinserción (Ley 24.660)</li>
+                <li>Controlar el régimen progresivo: salidas transitorias, semilibertad, libertad condicional y asistida</li>
+                <li>Especial atención a grupos vulnerables: mujeres embarazadas, personas con discapacidad, adultos mayores, personas LGBTIQ+</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-700/30">
+              <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/35000-39999/37872/texact.htm" target="_blank" rel="noopener" class="source-link">Ley 24.660 (InfoLEG) ↗</a>
+              <a href="https://www.corteidh.or.cr/docs/opiniones/seriea_29_esp.pdf" target="_blank" rel="noopener" class="source-link">OC-29/22 ↗</a>
+              <a href="https://www.unodc.org/documents/justice-and-prison-reform/Nelson_Mandela_Rules-S-ebook.pdf" target="_blank" rel="noopener" class="source-link">Reglas Mandela (ONU) ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- CLUSTER 11: DERECHOS DE LAS VÍCTIMAS       -->
+      <!-- ═══════════════════════════════════════════ -->
+      <section id="cluster-11" class="scroll-mt-20">
+        <button class="cluster-header w-full flex items-center justify-between p-5 bg-slate-800/60 border border-slate-700/50 rounded-xl hover:border-gold-500/30 transition-colors text-left" aria-expanded="false" onclick="toggleCluster(this)">
+          <div class="flex items-center gap-4">
+            <span class="text-gold-500/70 font-heading text-2xl font-bold">11</span>
+            <div>
+              <h2 class="font-heading text-xl text-gold-300">Derechos de las Víctimas</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Art. 75 inc. 22 CN &middot; Arts. 8, 25 CADH</p>
+            </div>
+          </div>
+          <svg class="chevron w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="cluster-body">
+          <div class="p-6 border border-t-0 border-slate-700/50 rounded-b-xl bg-slate-800/30 space-y-6">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Constitución Nacional</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cn">Art. 75 inc. 22</span></div>
+                <p class="text-sm text-slate-400">Los derechos de las víctimas se integran al bloque de constitucionalidad a través de los tratados con jerarquía constitucional. El CPPF (Ley 27.063) reconoce expresamente derechos de la víctima: información, participación, protección y reparación.</p>
+              </div>
+              <div>
+                <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-semibold">Convención Americana</h3>
+                <div class="flex flex-wrap gap-2 mb-2"><span class="badge-cadh">Art. 8.1</span><span class="badge-cadh">Art. 25</span><span class="badge-cadh">Art. 1.1</span></div>
+                <p class="text-sm text-slate-400">Art. 8.1: Las víctimas tienen derecho a ser oídas en el proceso. Art. 25: Derecho a un recurso efectivo. Art. 1.1: Obligación del Estado de garantizar los derechos, que incluye investigar, juzgar y reparar violaciones. Trilogía: verdad, justicia, reparación.</p>
+              </div>
+            </div>
+            <div class="border-l-4 border-gold-500 bg-gold-500/5 p-4 rounded-r-lg">
+              <p class="text-gold-300 font-medium italic text-sm">Las víctimas tienen derecho autónomo a la verdad, la justicia y la reparación integral. Esto incluye: acceso a la investigación, participación en el proceso penal, protección contra represalias, reparación material e inmaterial, y garantías de no repetición. El Estado no puede amnistiar, perdonar ni dejar impunes graves violaciones de DDHH.</p>
+            </div>
+            <div class="space-y-4">
+              <h3 class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Jurisprudencia Clave</h3>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2001</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Barrios Altos vs. Perú</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Caso fundacional sobre impunidad. La Corte declaró que las leyes de amnistía que impiden la investigación y sanción de graves violaciones de DDHH son incompatibles con la CADH. Las víctimas tienen derecho a que el Estado investigue, juzgue y sancione. No hay cosa juzgada fraudulenta que valga.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">1988</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Velásquez Rodríguez vs. Honduras</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Estableció la cuádruple obligación del Estado: prevenir, investigar, sancionar y reparar las violaciones de DDHH. Las víctimas y familiares tienen derecho a conocer la verdad sobre los hechos y a recibir reparación integral.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2003</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Myrna Mack Chang vs. Guatemala</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Antropóloga asesinada por investigar atrocidades militares. Obstrucción de la investigación durante años. La Corte condenó la impunidad estructural y reafirmó el derecho de las víctimas a la investigación efectiva pese a obstáculos institucionales.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-corteidh">Corte IDH</span>
+                    <span class="text-xs text-slate-500">2003</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Bulacio vs. Argentina</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Joven muerto bajo custodia policial tras detención masiva. La Corte condenó a Argentina por violación del derecho a la vida y a la integridad personal. Ordenó que el proceso penal no podía ser archivado por prescripción cuando se trata de graves violaciones de DDHH.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">2005</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Simón</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Declaró inconstitucionales las leyes de Obediencia Debida y Punto Final, aplicando la doctrina de Barrios Altos. Los derechos de las víctimas de crímenes de lesa humanidad a la verdad, justicia y reparación prevalecen sobre la cosa juzgada y la prescripción.</p>
+                </div>
+                <div class="case-card">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-csjn">CSJN</span>
+                    <span class="text-xs text-slate-500">2004</span>
+                  </div>
+                  <h4 class="font-medium text-slate-100 text-sm">Espósito (en cumplimiento de Bulacio)</h4>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">La CSJN, en cumplimiento de la sentencia de la Corte IDH en Bulacio, dejó sin efecto la prescripción y permitió la continuación del proceso penal. Reconoció la primacía de las decisiones de la Corte IDH y los derechos de las víctimas a la investigación.</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 bg-slate-700/20 border border-slate-700/30 rounded-lg">
+              <h3 class="text-xs uppercase tracking-wider text-gold-400/70 font-semibold mb-2">Aplicación Práctica</h3>
+              <ul class="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+                <li>Constituirse como querellante para ejercer plenamente los derechos de la víctima en el proceso penal</li>
+                <li>Exigir medidas de protección cuando la víctima o testigos estén en riesgo</li>
+                <li>Solicitar reparación integral en el marco del proceso penal (art. 29 CP, CPPF)</li>
+                <li>Invocar la imprescriptibilidad frente a graves violaciones de DDHH</li>
+                <li>Utilizar la vía ante la CIDH/Corte IDH cuando se agoten los recursos internos sin resultado</li>
+                <li>Ley de Derechos y Garantías de las Personas Víctimas de Delitos (Ley 27.372)</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-700/30">
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_75_esp.pdf" target="_blank" rel="noopener" class="source-link">Barrios Altos ↗</a>
+              <a href="https://www.corteidh.or.cr/docs/casos/articulos/seriec_100_esp.pdf" target="_blank" rel="noopener" class="source-link">Bulacio vs. Argentina ↗</a>
+              <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/275000-279999/277651/norma.htm" target="_blank" rel="noopener" class="source-link">Ley 27.372 (InfoLEG) ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- end clusters container -->
+
+    <!-- FOOTER -->
+    <footer class="px-6 md:px-12 py-12 border-t border-slate-800 mt-8">
+      <div class="max-w-4xl">
+        <h2 class="font-heading text-lg text-gold-400 mb-6">Fuentes Oficiales y Repositorios</h2>
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+          <a href="https://www.corteidh.or.cr/casos_sentencias.cfm" target="_blank" rel="noopener" class="p-4 bg-slate-800/40 border border-slate-700/50 rounded-lg hover:border-gold-500/30 transition-colors group">
+            <h3 class="text-sm font-medium text-slate-200 group-hover:text-gold-300">Corte IDH</h3>
+            <p class="text-xs text-slate-500 mt-1">Casos, sentencias y opiniones consultivas</p>
+          </a>
+          <a href="https://www.cidh.oas.org/" target="_blank" rel="noopener" class="p-4 bg-slate-800/40 border border-slate-700/50 rounded-lg hover:border-gold-500/30 transition-colors group">
+            <h3 class="text-sm font-medium text-slate-200 group-hover:text-gold-300">Comisión IDH (CIDH)</h3>
+            <p class="text-xs text-slate-500 mt-1">Informes, peticiones y medidas cautelares</p>
+          </a>
+          <a href="https://www.oas.org/dil/esp/tratados_b-32_convencion_americana_sobre_derechos_humanos.htm" target="_blank" rel="noopener" class="p-4 bg-slate-800/40 border border-slate-700/50 rounded-lg hover:border-gold-500/30 transition-colors group">
+            <h3 class="text-sm font-medium text-slate-200 group-hover:text-gold-300">CADH — Texto Oficial</h3>
+            <p class="text-xs text-slate-500 mt-1">Pacto de San José de Costa Rica (OEA)</p>
+          </a>
+          <a href="https://sjconsulta.csjn.gov.ar/sjconsulta/" target="_blank" rel="noopener" class="p-4 bg-slate-800/40 border border-slate-700/50 rounded-lg hover:border-gold-500/30 transition-colors group">
+            <h3 class="text-sm font-medium text-slate-200 group-hover:text-gold-300">CSJN — Fallos</h3>
+            <p class="text-xs text-slate-500 mt-1">Buscador de jurisprudencia de la Corte Suprema</p>
+          </a>
+          <a href="https://www.saij.gob.ar/" target="_blank" rel="noopener" class="p-4 bg-slate-800/40 border border-slate-700/50 rounded-lg hover:border-gold-500/30 transition-colors group">
+            <h3 class="text-sm font-medium text-slate-200 group-hover:text-gold-300">SAIJ</h3>
+            <p class="text-xs text-slate-500 mt-1">Sistema Argentino de Información Jurídica</p>
+          </a>
+          <a href="https://servicios.infoleg.gob.ar/" target="_blank" rel="noopener" class="p-4 bg-slate-800/40 border border-slate-700/50 rounded-lg hover:border-gold-500/30 transition-colors group">
+            <h3 class="text-sm font-medium text-slate-200 group-hover:text-gold-300">InfoLEG</h3>
+            <p class="text-xs text-slate-500 mt-1">Información legislativa y documental</p>
+          </a>
+        </div>
+        <div class="text-xs text-slate-600 border-t border-slate-800 pt-6">
+          <p>Roadmap de referencia profesional para la práctica del derecho penal. Las citas jurisprudenciales son orientativas — verificar siempre con las fuentes oficiales para uso profesional.</p>
+          <p class="mt-1">Última actualización: junio 2026.</p>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    function toggleCluster(btn) {
+      const body = btn.nextElementSibling;
+      const chevron = btn.querySelector('.chevron');
+      const isOpen = body.classList.contains('open');
+      if (isOpen) {
+        body.classList.remove('open');
+        chevron.classList.remove('rotated');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.classList.remove('rounded-t-xl');
+        btn.classList.add('rounded-xl');
+      } else {
+        body.classList.add('open');
+        chevron.classList.add('rotated');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.classList.remove('rounded-xl');
+        btn.classList.add('rounded-t-xl');
+      }
+    }
+
+    function toggleAll(open) {
+      document.querySelectorAll('.cluster-header').forEach(btn => {
+        const body = btn.nextElementSibling;
+        const isOpen = body.classList.contains('open');
+        if (open && !isOpen) toggleCluster(btn);
+        if (!open && isOpen) toggleCluster(btn);
+      });
+    }
+
+    // Mobile nav
+    const sidebar = document.getElementById('sidebar');
+    const navBtn = document.getElementById('mobile-nav-btn');
+    const overlay = document.getElementById('nav-overlay');
+
+    navBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    });
+    overlay.addEventListener('click', () => {
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    });
+    sidebar.querySelectorAll('a[data-nav]').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 1024) {
+          sidebar.classList.add('-translate-x-full');
+          overlay.classList.add('hidden');
+        }
+      });
+    });
+
+    // Active section tracking
+    const navLinks = document.querySelectorAll('a[data-nav]');
+    const sections = [];
+    navLinks.forEach(link => {
+      const id = link.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) sections.push({ el, link });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const match = sections.find(s => s.el === entry.target);
+          if (match) match.link.classList.add('active');
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '-80px 0px -60% 0px' });
+
+    sections.forEach(s => observer.observe(s.el));
+  </script>
+</body>
+</html>
